@@ -16,6 +16,7 @@
         packages = with pkgs; [
           nixfmt-tree
           fish
+          just
 
           beam29Packages.elixir_1_20
         ];
