@@ -19,6 +19,7 @@
           just
 
           beam29Packages.elixir_1_20
+          zig
         ];
 
         shellHook = ''

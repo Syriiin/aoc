@@ -78,8 +78,8 @@ That part 2 had me stuck for so long... the example just worked so easily, but n
 
 ### 2026
 
-Too busy to try something new time year.
+Too busy to try something new time year. But maybe we'll try zig for one or two.
 
 #### Day 1
 
-A nice easy intro.
+A nice easy intro for elixir, but the zig learning curve was steep, though in the end, it's pretty much the same LOC!
