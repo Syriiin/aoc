@@ -75,3 +75,11 @@ Oh man part 2 had me stumped for a while, and then all of a sudden the lightbulb
 #### Day 6
 
 That part 2 had me stuck for so long... the example just worked so easily, but not the real thing... I don't want to talk about it pacman, I don't want to talk about it...
+
+### 2026
+
+Too busy to try something new time year.
+
+#### Day 1
+
+A nice easy intro.
