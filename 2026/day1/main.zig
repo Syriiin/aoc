@@ -9,7 +9,7 @@ pub fn main(init: std.process.Init) !void {
     var stdout_writer = std.Io.File.stdout().writer(init.io, &stdout_buffer);
     const stdout = &stdout_writer.interface;
 
-    const input = try readFile(io, arena);
+    const input = try readFile(io, arena, "input.txt");
 
     const answer = try processInput(arena, input);
 
@@ -18,9 +18,9 @@ pub fn main(init: std.process.Init) !void {
     try stdout.flush();
 }
 
-fn readFile(io: std.Io, allocator: std.mem.Allocator) ![]u8 {
+fn readFile(io: std.Io, allocator: std.mem.Allocator, comptime filename: []const u8) ![]u8 {
     const cwd = std.Io.Dir.cwd();
-    const file = try cwd.openFile(io, "input.txt", .{ .mode = .read_only });
+    const file = try cwd.openFile(io, filename, .{ .mode = .read_only });
     defer file.close(io);
 
     const filesize = try file.length(io);
@@ -29,9 +29,7 @@ fn readFile(io: std.Io, allocator: std.mem.Allocator) ![]u8 {
     var reader = file.reader(io, &buffer);
 
     const input_buffer = try allocator.alloc(u8, filesize);
-    reader.interface.readSliceAll(input_buffer) catch |err| {
-        std.log.err("read failed: {}", .{err});
-    };
+    try reader.interface.readSliceAll(input_buffer);
 
     return input_buffer;
 }
@@ -52,16 +50,14 @@ fn processInput(allocator: std.mem.Allocator, input: []u8) !Answer {
         }
     }
 
-    std.mem.sort(u32, ids.items, id_map, idCountGreaterThan);
-
-    const id_count = id_map.count();
+    std.mem.sort(u32, ids.items, &id_map, idCountDecending);
 
     return .{
         .part1 = ids.items[0] * ids.items[1] * ids.items[2],
-        .part2 = ids.items[id_count - 1] * ids.items[id_count - 2] * ids.items[id_count - 3],
+        .part2 = ids.items[ids.items.len - 1] * ids.items[ids.items.len - 2] * ids.items[ids.items.len - 3],
     };
 }
 
-fn idCountGreaterThan(id_map: std.AutoHashMap(u32, u32), lhs: u32, rhs: u32) bool {
+fn idCountDecending(id_map: *const std.AutoHashMap(u32, u32), lhs: u32, rhs: u32) bool {
     return id_map.get(lhs).? > id_map.get(rhs).?;
 }
