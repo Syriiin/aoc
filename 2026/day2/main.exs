@@ -4,28 +4,17 @@ defmodule Day2 do
       {:ok, input} ->
         result = process_input(input)
 
-        result.part1
-        |> inspect(pretty: true)
-        |> (&("Part 1 Answer: " <> &1)).()
-        |> IO.puts()
-
-        result.part2
-        |> inspect(pretty: true)
-        |> (&("Part 2 Answer: " <> &1)).()
-        |> IO.puts()
+        IO.puts("Part 1 Answer: #{inspect(result.part1)}")
+        IO.puts("Part 2 Answer: #{inspect(result.part2)}")
 
       {:error, _} ->
-        {
-          IO.puts("unable to read input.txt. exiting..."),
-          exit({:shutdown, 1})
-        }
+        IO.puts("unable to read input.txt. exiting...")
+        exit({:shutdown, 1})
     end
   end
 
   defp process_input(input) do
-    instructions =
-      input
-      |> to_chars()
+    instructions = to_chars(input)
 
     waypoints = ["r", "o", "y", "g", "b", "v"]
 
@@ -40,12 +29,12 @@ defmodule Day2 do
   defp to_chars(string) do
     string
     |> String.trim()
-    |> String.split("", trim: true)
+    |> String.graphemes()
   end
 
   defp calculate_distance(instructions, waypoints) do
     movements =
-      [Enum.at(waypoints, 0) | instructions]
+      [hd(waypoints) | instructions]
       |> Enum.chunk_every(2, 1, :discard)
 
     distances =

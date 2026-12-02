@@ -4,21 +4,12 @@ defmodule Day1 do
       {:ok, input} ->
         result = process_input(input)
 
-        result.part1
-        |> inspect(pretty: true)
-        |> (&("Part 1 Answer: " <> &1)).()
-        |> IO.puts()
-
-        result.part2
-        |> inspect(pretty: true)
-        |> (&("Part 2 Answer: " <> &1)).()
-        |> IO.puts()
+        IO.puts("Part 1 Answer: #{inspect(result.part1)}")
+        IO.puts("Part 2 Answer: #{inspect(result.part2)}")
 
       {:error, _} ->
-        {
-          IO.puts("unable to read input.txt. exiting..."),
-          exit({:shutdown, 1})
-        }
+        IO.puts("unable to read input.txt. exiting...")
+        exit({:shutdown, 1})
     end
   end
 
