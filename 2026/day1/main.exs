@@ -56,8 +56,8 @@ defmodule Day1 do
       |> Map.new(fn {id, id_list} -> {id, Enum.count(id_list)} end)
 
     ids
-      |> Enum.uniq()
-      |> Enum.sort_by(&id_counts[&1], :desc)
+    |> Enum.uniq()
+    |> Enum.sort_by(&id_counts[&1], :desc)
   end
 end
 
