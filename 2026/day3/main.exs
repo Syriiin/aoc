@@ -29,7 +29,9 @@ defmodule Day3 do
       line
       |> to_chars()
       |> Enum.map(&if &1 == "#", do: :tree, else: :ground)
+      |> List.to_tuple()
     end)
+    |> List.to_tuple()
   end
 
   defp to_lines(string) do
@@ -43,13 +45,9 @@ defmodule Day3 do
   end
 
   defp count_squares(map, allow_rotation) do
-    y_max = Enum.count(map) - 1
-    x_max = Enum.count(hd(map)) - 1
+    max_index = tuple_size(map) - 1
 
-    all_coords =
-      0..y_max
-      |> Enum.map(fn y -> Enum.map(0..x_max, fn x -> {x, y} end) end)
-      |> List.flatten()
+    all_coords = for y <- 0..max_index, x <- 0..max_index, do: {x, y}
 
     all_coords
     |> Enum.map(fn {x, y} -> count_squares_starting_from(map, x, y, allow_rotation) end)
@@ -57,10 +55,9 @@ defmodule Day3 do
   end
 
   defp count_squares_starting_from(map, x_start, y_start, allow_rotation) do
-    y_max = Enum.count(map) - 1
-    x_max = Enum.count(hd(map)) - 1
+    max_index = tuple_size(map) - 1
 
-    max_possible_size = min(x_max - x_start, y_max - y_start)
+    max_possible_size = min(max_index - x_start, max_index - y_start)
 
     if max_possible_size > 0 do
       1..max_possible_size
@@ -83,23 +80,17 @@ defmodule Day3 do
   end
 
   defp is_square(map, x_start, y_start, size, rotation) do
-    cond do
-      is_tree(map, x_start + rotation, y_start) and
-        is_tree(map, x_start + size, y_start + rotation) and
-        is_tree(map, x_start, y_start + size - rotation) and
-          is_tree(map, x_start + size - rotation, y_start + size) ->
-        true
-
-      true ->
-        false
-    end
+    is_tree(map, x_start + rotation, y_start) and
+      is_tree(map, x_start + size, y_start + rotation) and
+      is_tree(map, x_start, y_start + size - rotation) and
+      is_tree(map, x_start + size - rotation, y_start + size)
   end
 
   defp is_tree(map, x, y) do
     tile =
       map
-      |> Enum.at(y)
-      |> Enum.at(x)
+      |> elem(y)
+      |> elem(x)
 
     tile == :tree
   end
