@@ -17,8 +17,8 @@ defmodule Day3 do
     map = parse_map(input)
 
     %{
-      part1: count_squares(map),
-      part2: nil
+      part1: count_squares(map, false),
+      part2: count_squares(map, true)
     }
   end
 
@@ -42,7 +42,7 @@ defmodule Day3 do
     |> String.graphemes()
   end
 
-  defp count_squares(map) do
+  defp count_squares(map, allow_rotation) do
     y_max = Enum.count(map) - 1
     x_max = Enum.count(hd(map)) - 1
 
@@ -52,11 +52,11 @@ defmodule Day3 do
       |> List.flatten()
 
     all_coords
-    |> Enum.map(fn {x, y} -> count_squares_starting_from(map, x, y) end)
+    |> Enum.map(fn {x, y} -> count_squares_starting_from(map, x, y, allow_rotation) end)
     |> Enum.sum()
   end
 
-  defp count_squares_starting_from(map, x_start, y_start) do
+  defp count_squares_starting_from(map, x_start, y_start, allow_rotation) do
     y_max = Enum.count(map) - 1
     x_max = Enum.count(hd(map)) - 1
 
@@ -64,16 +64,30 @@ defmodule Day3 do
 
     if max_possible_size > 0 do
       1..max_possible_size
-      |> Enum.count(fn size -> is_square(map, x_start, y_start, size) end)
+      |> Enum.map(fn size ->
+        max_possible_rotation =
+          if allow_rotation do
+            size - 1
+          else
+            0
+          end
+
+        Enum.count(0..max_possible_rotation, fn rotation ->
+          is_square(map, x_start, y_start, size, rotation)
+        end)
+      end)
+      |> Enum.sum()
     else
       0
     end
   end
 
-  defp is_square(map, x_start, y_start, size) do
+  defp is_square(map, x_start, y_start, size, rotation) do
     cond do
-      is_tree(map, x_start, y_start) and is_tree(map, x_start + size, y_start) and
-        is_tree(map, x_start, y_start + size) and is_tree(map, x_start + size, y_start + size) ->
+      is_tree(map, x_start + rotation, y_start) and
+        is_tree(map, x_start + size, y_start + rotation) and
+        is_tree(map, x_start, y_start + size - rotation) and
+          is_tree(map, x_start + size - rotation, y_start + size) ->
         true
 
       true ->

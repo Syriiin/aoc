@@ -87,3 +87,7 @@ A nice easy intro for elixir, but the zig learning curve was steep, though in th
 #### Day 2
 
 I think recursion would have been more elegant, but this works.
+
+#### Day 3
+
+Definitely could be optimised, but an elegant solution in theory I reckon.
