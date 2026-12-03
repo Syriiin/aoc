@@ -83,3 +83,7 @@ Too busy to try something new time year. But maybe we'll try zig for one or two.
 #### Day 1
 
 A nice easy intro for elixir, but the zig learning curve was steep, though in the end, it's pretty much the same LOC!
+
+#### Day 2
+
+I think recursion would have been more elegant, but this works.
