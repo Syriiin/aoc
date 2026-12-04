@@ -43,12 +43,12 @@ defmodule Day4 do
   end
 
   defp find_optimal_instructions(damaged_barcode) do
-    Enum.reduce_while(1..Enum.count(damaged_barcode), nil, fn n, _acc ->
+    Enum.find_value(1..Enum.count(damaged_barcode), fn n ->
       chunks = Enum.chunk_every(damaged_barcode, n, n, Stream.cycle(["?"]))
 
       unique_colours_per_slot =
         transpose(chunks)
-        |> Enum.map(fn l -> l |> Enum.sort() |> Enum.dedup() end)
+        |> Enum.map(&Enum.uniq/1)
         |> Enum.map(fn l -> if l == ["?"], do: l, else: Enum.reject(l, &(&1 == "?")) end)
 
       is_valid_instruction_set =
@@ -56,9 +56,7 @@ defmodule Day4 do
         |> Enum.all?(fn l -> Enum.count(l) <= 1 end)
 
       if is_valid_instruction_set do
-        {:halt, List.flatten(unique_colours_per_slot)}
-      else
-        {:cont, nil}
+        List.flatten(unique_colours_per_slot)
       end
     end)
   end
