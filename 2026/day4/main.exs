@@ -26,9 +26,15 @@ defmodule Day4 do
       |> Enum.map(&Enum.count/1)
       |> Enum.sum()
 
+    total_giant_printing_instructions =
+      damaged_barcodes
+      |> List.flatten()
+      |> find_optimal_instructions()
+      |> Enum.count()
+
     %{
       part1: total_instruction_count,
-      part2: nil
+      part2: total_giant_printing_instructions
     }
   end
 

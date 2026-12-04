@@ -91,3 +91,7 @@ I think recursion would have been more elegant, but this works.
 #### Day 3
 
 Definitely could be optimised, but an elegant solution in theory I reckon.
+
+#### Day 4
+
+I get the feeling part 2 was supposed to be a bruteforce breaker, but I'm not totally sure how...
