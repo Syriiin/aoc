@@ -24,9 +24,11 @@ defmodule Day5 do
     three_press_operation_permutations = generate_permutations(operations, 3)
     three_press_possible_results = calculate_possibilities(three_press_operation_permutations)
 
+    many_press_possible_results = build_possibility_list(operations)
+
     %{
       part1: Enum.sum_by(three_press_possible_results, &String.to_integer/1),
-      part2: nil
+      part2: Enum.sum_by(many_press_possible_results, &String.to_integer/1)
     }
   end
 
@@ -73,43 +75,68 @@ defmodule Day5 do
   end
 
   defp apply_operation(x, operation) do
-    case operation do
-      {:write, {a}} ->
-        if x == "0" do
-          a
-        else
-          x <> a
-        end
+    result =
+      case operation do
+        {:write, {a}} ->
+          if x == "0" do
+            a
+          else
+            x <> a
+          end
 
-      {:multiple, {a}} ->
-        x
-        |> String.to_integer()
-        |> (&(&1 * a)).()
-        |> Integer.to_string()
+        {:multiple, {a}} ->
+          x
+          |> String.to_integer()
+          |> (&(&1 * a)).()
+          |> Integer.to_string()
 
-      {:divide, {a}} ->
-        x
-        |> String.to_integer()
-        |> Integer.floor_div(a)
-        |> Integer.to_string()
+        {:divide, {a}} ->
+          x
+          |> String.to_integer()
+          |> Integer.floor_div(a)
+          |> Integer.to_string()
 
-      {:replace, {a, b}} ->
-        String.replace(x, a, b)
+        {:replace, {a, b}} ->
+          String.replace(x, a, b)
 
-      {:octal, _} ->
-        x
-        |> String.to_integer(10)
-        |> Integer.to_string(8)
+        {:octal, _} ->
+          x
+          |> String.to_integer(10)
+          |> Integer.to_string(8)
 
-      {:backspace, _} ->
-        if String.length(x) == 1 do
-          "0"
-        else
-          String.slice(x, 0..-2//1)
-        end
+        {:backspace, _} ->
+          if String.length(x) == 1 do
+            "0"
+          else
+            String.slice(x, 0..-2//1)
+          end
 
-      _ ->
-        x
+        _ ->
+          x
+      end
+
+    if String.length(result) > 4 do
+      x
+    else
+      result
+    end
+  end
+
+  defp build_possibility_list(operations, numbers \\ ["0"], index \\ 0) do
+    number = Enum.at(numbers, index)
+
+    new_numbers =
+      operations
+      |> Enum.map(fn operation ->
+        apply_operation(number, operation)
+      end)
+      |> Enum.uniq()
+      |> Enum.reject(&(&1 in numbers))
+
+    if length(new_numbers) == 0 and index == length(numbers) - 1 do
+      numbers
+    else
+      build_possibility_list(operations, numbers ++ new_numbers, index + 1)
     end
   end
 end

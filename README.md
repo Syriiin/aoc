@@ -95,3 +95,7 @@ Definitely could be optimised, but an elegant solution in theory I reckon.
 #### Day 4
 
 I get the feeling part 2 was supposed to be a bruteforce breaker, but I'm not totally sure how...
+
+### Day 5
+
+I had a feeling my part 1 solution wasn't going to be suitable for part 2 and boy was I right... I wanted to build a tree or digraph for part 2, but couldn't figure out how to elegantly keep the full tree in scope of the function to easily search for duplicates. Searching only ancestors was far too slow with a tree going thousands deep.
