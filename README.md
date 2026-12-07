@@ -99,3 +99,7 @@ I get the feeling part 2 was supposed to be a bruteforce breaker, but I'm not to
 ### Day 5
 
 I had a feeling my part 1 solution wasn't going to be suitable for part 2 and boy was I right... I wanted to build a tree or digraph for part 2, but couldn't figure out how to elegantly keep the full tree in scope of the function to easily search for duplicates. Searching only ancestors was far too slow with a tree going thousands deep.
+
+### Day 6
+
+That was a doosie. Conceptually and geometrically quite simple, but translating that to elixir was a journey. Did part 1 easily by just "peeling back the grid" without actually resolving it, but part 2 required actually assembling it.
