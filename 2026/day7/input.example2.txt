@@ -1,0 +1,15 @@
+A is at 5,10
+B is between A and X
+X is -2,+4 from B
+
+D is at 15,110
+E is between D and C
+E is -2,+4 from C
+
+F is at 115,210
+F is between G and H
+G is -2,+4 from H
+
+J is at 315,10
+J is between K and SHOVEL
+SHOVEL is -2,+4 from K
