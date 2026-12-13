@@ -103,3 +103,7 @@ I had a feeling my part 1 solution wasn't going to be suitable for part 2 and bo
 ### Day 6
 
 That was a doosie. Conceptually and geometrically quite simple, but translating that to elixir was a journey. Did part 1 easily by just "peeling back the grid" without actually resolving it, but part 2 required actually assembling it.
+
+### Day 7
+
+I loved this puzzle, and then really didn't... Made it harder for myself than I needed to with my data structure choice and not wanting to refactor after committing. Seeing that people were using equation solvers to resolve the puzzle was disheartening too, even though there's reasonable algorithmic solutions for the given input, without implementing an equation solver like gauss jordan, there _aren't_ reasonable generic solutions (afaik), so you need to build the solution according to the specific puzzle input rather than the puzzle brief generically. There are infinite other arrangements of rules (most obviously a rigid triangle formed with 3 tri-symmetric between rules with known end points, which can be scaled up to a square, pentagon, etc...). Long one line, but oh well.

@@ -1,0 +1,40 @@
+A is at 5,10
+B is between A and X
+X is -2,+4 from B
+
+D is at 15,110
+E is between D and C
+E is -2,+4 from C
+
+F is at 115,210
+F is between G and H
+G is -2,+4 from H
+
+J is at 315,10
+J is between K and SHOVEL
+SHOVEL is -2,+4 from K
+
+L is at 415,20
+M is between N and L
+N is -2,+4 from M
+
+R is at 0,0
+Z is between Y and W
+R is between S and T
+Y is 1,5 from T
+S is -3,1 from W
+
+AA is at 10,10
+BB is at 10,10
+
+CC is 1,1 from DD
+DD is -1,-1 from CC
+CC is 1,1 from GG
+EE is 1,1 from DD
+FF is -1,-1 from EE
+GG is -1,-1 from CC
+
+HH is between II and JJ
+KK is between II and JJ
+KK is between II and MM
+KK is between NN and MM
